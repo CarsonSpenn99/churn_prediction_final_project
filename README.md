@@ -1,1 +1,1 @@
-# churn_prediction_final_project
+# Churn Prediction Final Project

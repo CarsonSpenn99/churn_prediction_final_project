@@ -2,6 +2,7 @@ from src.data.load_data import load_dataset
 from src.data.clean_data import clean_data
 from src.data.split_data import split_data
 from src.visualization.eda import plot_eda
+from src.models.knn import run_knn
 
 def main()->None:
     print("---Loading Data...")
@@ -22,7 +23,7 @@ def main()->None:
 
     #Plots and EDA of the data using rww df
     print("\n---Plotting EDA...")
-    plot_eda(raw_df)
+    #plot_eda(raw_df)
 
     #Splits the data into train and test dfs
     print("\n---Split Data...")
@@ -32,7 +33,9 @@ def main()->None:
     print("y_train Shape:",y_train.shape)
     print("y_test Shape:",y_test.shape)
 
-    
+    #Runs KNN model and displays metrics
+    print("\n---Fitting data to KNN Model...")
+    run_knn(X_train,y_train,X_test,y_test)
     
 if __name__ == "__main__":
     main()

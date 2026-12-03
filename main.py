@@ -3,6 +3,8 @@ from src.data.clean_data import clean_data
 from src.data.split_data import split_data
 from src.visualization.eda import plot_eda
 from src.models.knn import run_knn
+from src.models.decision_tree import run_dt
+from src.export.export_asnwers import export_answers
 
 def main()->None:
     print("---Loading Data...")
@@ -35,7 +37,16 @@ def main()->None:
 
     #Runs KNN model and displays metrics
     print("\n---Fitting data to KNN Model...")
-    run_knn(X_train,y_train,X_test,y_test)
+    knn_model,knn_auc,knn_features=run_knn(X_train,y_train,X_test,y_test)
+
+    #Runs Decision Tree model and displays metrics
+    print("\n---Fittind data to Decision Tree Model...")
+    dt_model,dt_auc,dt_features=run_dt(X_train,y_train,X_test,y_test,raw_df)
+
+    #Exports the best model
+    best_model = dt_model if dt_auc>knn_auc else knn_model
+    best_features = dt_features if dt_auc>knn_auc else knn_features
+    export_answers(raw_df,testing_df,best_model,best_features)
     
 if __name__ == "__main__":
     main()

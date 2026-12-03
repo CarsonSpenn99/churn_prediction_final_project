@@ -9,4 +9,4 @@ def clean_support_calls(df: pd.DataFrame)->None:
 if __name__ == "__main__":
     raw = load_dataset("data/train.csv")
     clean_support_calls(raw)
-    print(raw.head())
+    print(raw[["Support Calls"]].head())

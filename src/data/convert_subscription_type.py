@@ -13,4 +13,4 @@ def convert_subscription_type(df: pd.DataFrame)->None:
 if __name__ == "__main__":
     raw = load_dataset("data/train.csv")
     convert_subscription_type(raw)
-    print(raw["Subscription Type"].head())
+    print(raw[["Subscription Type"]].head())

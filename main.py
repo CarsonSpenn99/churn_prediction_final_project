@@ -8,11 +8,11 @@ def main()->None:
     raw_df = load_dataset("data/train.csv")
     testing_df = load_dataset("data/test.csv")
 
-    #Print the shape of the working and testing datasets
+    #Print the shape of the raw and testing datasets
     print(f"Raw dataset shape;{raw_df.shape}")
     print(f"Testing dataset shape:{testing_df.shape}")
 
-    
+    #Cleans the data
     print("\n---Cleaning Data...")
     clean_data(raw_df)
     clean_data(testing_df)
@@ -20,9 +20,11 @@ def main()->None:
     print()
     testing_df.info()
 
+    #Plots and EDA of the data using rww df
     print("\n---Plotting EDA...")
     plot_eda(raw_df)
 
+    #Splits the data into train and test dfs
     print("\n---Split Data...")
     X_train,X_test,y_train,y_test=split_data(raw_df)
     print("X_train Shape:",X_train.shape)

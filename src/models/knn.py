@@ -28,9 +28,9 @@ def make_knn(X_train:pd.DataFrame,y_train:pd.DataFrame)->Pipeline:
 
 def run_knn(X_train:pd.DataFrame,y_train:pd.DataFrame,X_test:pd.DataFrame,y_test:pd.DataFrame)->tuple:
     pipeline = make_knn(X_train,y_train)
-    y_train_pred, y_test_pred = predict(pipeline, X_train,X_test, features)
-    y_train_prob, y_test_prob = predict_prob(pipeline, X_train, X_test, features)
-    auc=display_metrics(y_train, y_test, y_train_prob, y_test_prob, y_train_pred, y_test_pred)
+    y_test_pred = predict(pipeline, X_test, features)
+    y_test_prob = predict_prob(pipeline, X_test, features)
+    auc=display_metrics(y_test,y_test_prob,y_test_pred)
     return pipeline, auc, features
 
 

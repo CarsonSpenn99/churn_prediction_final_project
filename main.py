@@ -1,5 +1,6 @@
 from src.data.load_data import load_dataset
 from src.data.clean_data import clean_data
+from src.data.split_data import split_data
 
 def main()->None:
     print("---Loading Data...")
@@ -14,8 +15,16 @@ def main()->None:
     print("\n---Cleaning Data...")
     clean_data(raw_df)
     clean_data(testing_df)
-    print(raw_df.info())
-    print(testing_df.info())
+    raw_df.info()
+    print()
+    testing_df.info()
+
+    print("\n---Split Data...")
+    X_train,X_test,y_train,y_test=split_data(raw_df)
+    print("X_train Shape:",X_train.shape)
+    print("X_test Shape:",X_test.shape)
+    print("y_train Shape:",y_train.shape)
+    print("y_test Shape:",y_test.shape)
 
 if __name__ == "__main__":
     main()

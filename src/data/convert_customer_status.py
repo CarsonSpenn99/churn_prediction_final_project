@@ -1,5 +1,5 @@
 import pandas as pd
-from load_data import load_dataset
+from .load_data import load_dataset
 
 def convert_customer_status(df:pd.DataFrame)->None:
     """INPLACE: Converts customer status from str to int"""

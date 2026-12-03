@@ -1,5 +1,5 @@
 import pandas as pd
-from load_data import load_dataset
+from .load_data import load_dataset
 
 def convert_gender(df: pd.DataFrame)->None:
     """INPLACE: Converts Gender column from str to int"""

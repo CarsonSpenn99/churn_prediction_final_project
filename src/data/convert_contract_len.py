@@ -1,5 +1,5 @@
 import pandas as pd
-from load_data import load_dataset
+from .load_data import load_dataset
 
 def convert_contract_len(df: pd.DataFrame)->None:
     """INPLACE: Converts Contract Length from str to int"""

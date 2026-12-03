@@ -1,5 +1,5 @@
 import pandas as pd
-from load_data import load_dataset
+from .load_data import load_dataset
 
 
 def convert_subscription_type(df: pd.DataFrame)->None:

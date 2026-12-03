@@ -1,5 +1,5 @@
 import pandas as pd
-from load_data import load_dataset
+from .load_data import load_dataset
 
 def convert_date(df: pd.DataFrame)->None:
     """INPLACE Converts both dates from str to int"""

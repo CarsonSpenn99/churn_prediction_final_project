@@ -25,7 +25,7 @@ def main()->None:
 
     #Plots and EDA of the data using rww df
     print("\n---Plotting EDA...")
-    #plot_eda(raw_df)
+    plot_eda(raw_df)
 
     #Splits the data into train and test dfs
     print("\n---Split Data...")

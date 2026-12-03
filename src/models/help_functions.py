@@ -13,7 +13,7 @@ def display_metrics(y_test:pd.DataFrame,y_test_prob:pd.DataFrame,y_test_pred:pd.
     recall=recall_score(y_test,y_test_pred)
 
 
-    print("\n--- Performance Metrics ---")
+    print("--- Performance Metrics ---")
     print("Roc Auc:",roc_auc)
     print("Accuracy:",accuracy)
     print("Precision:",precision)

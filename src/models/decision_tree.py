@@ -22,7 +22,8 @@ def make_dt(X_train:pd.DataFrame,y_train:pd.DataFrame,df:pd.DataFrame)->Pipeline
                                         min_samples_leaf=92,
                                         min_samples_split=423,
                                         class_weight=get_weights(df),
-                                        ccp_alpha=0)
+                                        ccp_alpha=0
+                                        random_state=99)
     pipeline=make_pipeline(
         SimpleImputer(add_indicator=True),
         decisionTree

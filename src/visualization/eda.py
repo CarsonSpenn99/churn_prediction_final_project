@@ -60,8 +60,4 @@ def plot_eda(df: pd.DataFrame)->None:
 
 
 if __name__ == "__main__":
-    from src.data.load_data import load_dataset
-    from src.data.clean_data import clean_data
-    df=load_dataset("data/train.csv")
-    clean_data(df)
-    plot_eda(df)
+    pass

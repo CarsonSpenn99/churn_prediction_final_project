@@ -6,6 +6,7 @@ from sklearn.metrics import roc_auc_score, f1_score, confusion_matrix, roc_curve
 
 
 def display_metrics(y_test:pd.DataFrame,y_test_prob:pd.DataFrame,y_test_pred:pd.DataFrame)->int:
+    """Displays performance metrics for a model"""
     roc_auc=roc_auc_score(y_test,y_test_prob)
     f1=f1_score(y_test,y_test_pred)
     accuracy=accuracy_score(y_test,y_test_pred)
@@ -31,16 +32,19 @@ def display_metrics(y_test:pd.DataFrame,y_test_prob:pd.DataFrame,y_test_pred:pd.
     plt.show()
     return roc_auc
 
-def predict(pipeline:Pipeline, X_test:pd.DataFrame,features:list[str])->tuple:
+def predict(pipeline:Pipeline, X_test:pd.DataFrame,features:list[str])->pd.DataFrame:
+    """Returns the predictions of a model"""
     y_test_pred=pipeline.predict(X_test[features])
     return y_test_pred
 
-def predict_prob(pipeline:Pipeline, X_test:pd.DataFrame,features:list[str])->tuple:
+def predict_prob(pipeline:Pipeline, X_test:pd.DataFrame,features:list[str])->pd.DataFrame:
+    """Returns the prediction probabilities of a model"""
     y_test_prob=pipeline.predict_proba(X_test[features])
     y_test_prob=pd.DataFrame(y_test_prob)[[1]].rename({1:"Churn"},axis=1).rename_axis("CustomerID")
     return  y_test_prob
 
 def get_weights(df:pd.DataFrame)->dict:
+    """Gets the class weights of a dataframe"""
     prob_0=len(df[df["Churn"]==0])/len(df)
     prob_1=len(df[df["Churn"]==1])/len(df)
     return {0:prob_0,1:prob_1}

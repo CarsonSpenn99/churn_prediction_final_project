@@ -3,6 +3,7 @@ from .load_data import load_dataset
 from sklearn.model_selection import train_test_split
 
 def split_data(df: pd.DataFrame)->tuple:
+    """Splits the dataset into train and test"""
     X=df[["Age",
               "Gender",
               "Tenure",

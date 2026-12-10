@@ -17,6 +17,7 @@ features=["Age",
           "Last Interaction"]
 
 def make_knn(X_train:pd.DataFrame,y_train:pd.DataFrame)->Pipeline:
+    """Makes a knn pipeline"""
     preprocessor = make_column_transformer(
         (SimpleImputer(),["Support Calls","Last Interaction","Tenure"]),
         remainder = "passthrough"
@@ -27,6 +28,7 @@ def make_knn(X_train:pd.DataFrame,y_train:pd.DataFrame)->Pipeline:
     return pipeline
 
 def run_knn(X_train:pd.DataFrame,y_train:pd.DataFrame,X_test:pd.DataFrame,y_test:pd.DataFrame)->tuple:
+    """Creates a knn model and returns performance metrics"""
     pipeline = make_knn(X_train,y_train)
     y_test_pred = predict(pipeline, X_test, features)
     y_test_prob = predict_prob(pipeline, X_test, features)

@@ -17,12 +17,13 @@ features=["Age",
              "Last Interaction"]
 
 def make_dt(X_train:pd.DataFrame,y_train:pd.DataFrame,df:pd.DataFrame)->Pipeline:
+    """Creates a pipeline to run a decision tree model"""
     decisionTree=DecisionTreeClassifier(criterion="entropy",
                                         max_depth=14,
                                         min_samples_leaf=92,
                                         min_samples_split=423,
                                         class_weight=get_weights(df),
-                                        ccp_alpha=0
+                                        ccp_alpha=0,
                                         random_state=99)
     pipeline=make_pipeline(
         SimpleImputer(add_indicator=True),
@@ -32,6 +33,7 @@ def make_dt(X_train:pd.DataFrame,y_train:pd.DataFrame,df:pd.DataFrame)->Pipeline
     return pipeline
 
 def run_dt(X_train:pd.DataFrame,y_train:pd.DataFrame,X_test:pd.DataFrame,y_test:pd.DataFrame,df:pd.DataFrame)->tuple:
+    """Runs decision tree model and returns results"""
     pipeline = make_dt(X_train,y_train,df)
     y_test_pred = predict(pipeline, X_test, features)
     y_test_prob = predict_prob(pipeline, X_test, features)

@@ -4,12 +4,12 @@ from src.data.split_data import split_data
 from src.visualization.eda import plot_eda
 from src.models.knn import run_knn
 from src.models.decision_tree import run_dt
-from src.export.export_asnwers import export_answers
+from src.models.dummy import run_dummy
 
 def main()->None:
     print("---Loading Data...")
-    raw_df = load_dataset("data/train.csv")
-    testing_df = load_dataset("data/test.csv")
+    raw_df = load_dataset("data/raw/train.csv")
+    testing_df = load_dataset("data/raw/test.csv")
 
     #Print the shape of the raw and testing datasets
     print(f"Raw dataset shape;{raw_df.shape}")
@@ -25,7 +25,7 @@ def main()->None:
 
     #Plots and EDA of the data using rww df
     print("\n---Plotting EDA...")
-    plot_eda(raw_df)
+    #plot_eda(raw_df)
 
     #Splits the data into train and test dfs
     print("\n---Split Data...")
@@ -34,6 +34,10 @@ def main()->None:
     print("X_test Shape:",X_test.shape)
     print("y_train Shape:",y_train.shape)
     print("y_test Shape:",y_test.shape)
+
+    #Runs Dummy model and displays metrics
+    print("\n---Fitting data to Dummy Model...")
+    knn_model,knn_auc,knn_features=run_dummy(X_train,y_train,X_test,y_test)
 
     #Runs KNN model and displays metrics
     print("\n---Fitting data to KNN Model...")
@@ -46,7 +50,7 @@ def main()->None:
     #Exports the best model
     best_model = dt_model if dt_auc>knn_auc else knn_model
     best_features = dt_features if dt_auc>knn_auc else knn_features
-    export_answers(raw_df,testing_df,best_model,best_features)
+
     
 if __name__ == "__main__":
     main()

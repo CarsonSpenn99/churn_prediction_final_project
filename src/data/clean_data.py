@@ -9,7 +9,7 @@ from .load_data import load_dataset
 
 
 def clean_data(df:pd.DataFrame)->None:
-    """INPLACE: Cleans data"""
+    """INPLACE: Cleans data calling all data cleaning functions"""
     convert_gender(df)
     clean_support_calls(df)
     convert_subscription_type(df)

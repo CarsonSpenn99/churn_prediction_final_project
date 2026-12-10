@@ -22,6 +22,8 @@ def main()->None:
     raw_df.info()
     print()
     testing_df.info()
+    raw_df.to_csv("data/processed/clean.csv")
+    clean_df=load_dataset("data/processed/clean.csv")
 
     #Plots and EDA of the data using rww df
     print("\n---Plotting EDA...")
@@ -29,7 +31,7 @@ def main()->None:
 
     #Splits the data into train and test dfs
     print("\n---Split Data...")
-    X_train,X_test,y_train,y_test=split_data(raw_df)
+    X_train,X_test,y_train,y_test=split_data(clean_df)
     print("X_train Shape:",X_train.shape)
     print("X_test Shape:",X_test.shape)
     print("y_train Shape:",y_train.shape)
@@ -45,11 +47,7 @@ def main()->None:
 
     #Runs Decision Tree model and displays metrics
     print("\n---Fittind data to Decision Tree Model...")
-    dt_model,dt_auc,dt_features=run_dt(X_train,y_train,X_test,y_test,raw_df)
-
-    #Exports the best model
-    best_model = dt_model if dt_auc>knn_auc else knn_model
-    best_features = dt_features if dt_auc>knn_auc else knn_features
+    dt_model,dt_auc,dt_features=run_dt(X_train,y_train,X_test,y_test,clean_df)
 
     
 if __name__ == "__main__":

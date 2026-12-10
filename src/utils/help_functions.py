@@ -10,7 +10,7 @@ def display_metrics(y_test:pd.DataFrame,y_test_prob:pd.DataFrame,y_test_pred:pd.
     roc_auc=roc_auc_score(y_test,y_test_prob)
     f1=f1_score(y_test,y_test_pred)
     accuracy=accuracy_score(y_test,y_test_pred)
-    precision=precision_score(y_test,y_test_pred)
+    precision=precision_score(y_test,y_test_pred,zero_division=0)
     recall=recall_score(y_test,y_test_pred)
 
 
@@ -30,7 +30,7 @@ def display_metrics(y_test:pd.DataFrame,y_test_prob:pd.DataFrame,y_test_pred:pd.
     curve_plot=sns.lineplot(x=fpr,y=tpr)
     curve_plot.set_title("ROC Curve")
     plt.show()
-    return roc_auc
+
 
 def predict(pipeline:Pipeline, X_test:pd.DataFrame,features:list[str])->pd.DataFrame:
     """Returns the predictions of a model"""

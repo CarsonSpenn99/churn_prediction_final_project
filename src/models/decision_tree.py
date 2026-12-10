@@ -37,8 +37,8 @@ def run_dt(X_train:pd.DataFrame,y_train:pd.DataFrame,X_test:pd.DataFrame,y_test:
     pipeline = make_dt(X_train,y_train,df)
     y_test_pred = predict(pipeline, X_test, features)
     y_test_prob = predict_prob(pipeline, X_test, features)
-    auc=display_metrics(y_test, y_test_prob, y_test_pred)
-    return pipeline, auc, features
+    display_metrics(y_test, y_test_prob, y_test_pred)
+
 
 if __name__ == "__main__":
     pass

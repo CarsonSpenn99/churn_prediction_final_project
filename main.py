@@ -27,7 +27,7 @@ def main()->None:
 
     #Plots and EDA of the data using rww df
     print("\n---Plotting EDA...")
-    #plot_eda(raw_df)
+    plot_eda(raw_df)
 
     #Splits the data into train and test dfs
     print("\n---Split Data...")
@@ -39,15 +39,15 @@ def main()->None:
 
     #Runs Dummy model and displays metrics
     print("\n---Fitting data to Dummy Model...")
-    knn_model,knn_auc,knn_features=run_dummy(X_train,y_train,X_test,y_test)
+    run_dummy(X_train,y_train,X_test,y_test)
 
     #Runs KNN model and displays metrics
     print("\n---Fitting data to KNN Model...")
-    knn_model,knn_auc,knn_features=run_knn(X_train,y_train,X_test,y_test)
+    run_knn(X_train,y_train,X_test,y_test)
 
     #Runs Decision Tree model and displays metrics
     print("\n---Fittind data to Decision Tree Model...")
-    dt_model,dt_auc,dt_features=run_dt(X_train,y_train,X_test,y_test,clean_df)
+    run_dt(X_train,y_train,X_test,y_test,clean_df)
 
     
 if __name__ == "__main__":

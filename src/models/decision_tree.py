@@ -2,7 +2,7 @@ import pandas as pd
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.tree import DecisionTreeClassifier
-from .help_functions import display_metrics, predict_prob, predict, get_weights
+from ..utils.help_functions import display_metrics, predict_prob, predict, get_weights
 
 features=["Age",
              'Gender',

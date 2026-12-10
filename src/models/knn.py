@@ -4,7 +4,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
-from .help_functions import display_metrics, predict, predict_prob
+from ..utils.help_functions import display_metrics, predict, predict_prob
 
 features=["Age",
           "Gender",

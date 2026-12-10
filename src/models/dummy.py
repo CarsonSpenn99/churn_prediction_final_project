@@ -2,7 +2,7 @@ import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.pipeline import make_pipeline, Pipeline
 from sklearn.impute import SimpleImputer
-from .help_functions import predict, predict_prob, display_metrics
+from ..utils.help_functions import predict, predict_prob, display_metrics
 
 features=["Age",
              'Gender',
